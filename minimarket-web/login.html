@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MINIMARKET · Iniciar sesión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="marca">
+    <a href="index.html" class="marca__enlace"><h1 class="marca__nombre">MINIMARKET</h1></a>
+    <p class="marca__lema">TIENDA DE COMESTIBLES</p>
+  </header>
+
+  <main class="login">
+    <figure class="login__foto">
+      <!-- Reemplaza por tu propia foto: img/canasta.jpg -->
+      <img src="img/canasta.jpg" alt="Canasta con verduras frescas y pan" onerror="this.parentElement.classList.add('sin-foto')">
+    </figure>
+
+    <section class="login__panel">
+      <p class="login__saludo">Qué bueno tenerte de vuelta</p>
+      <h2 class="login__titulo">Iniciar sesión</h2>
+      <p class="login__sub">Entra a tu cuenta y sigue disfrutando de lo bueno.</p>
+
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="username" placeholder="nombre@correo.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="clave">Contraseña</label>
+          <input id="clave" name="clave" type="password" autocomplete="current-password" placeholder="Introduce tu contraseña" required>
+        </div>
+
+        <p id="mensaje" class="mensaje" role="alert" aria-live="polite"></p>
+
+        <button type="submit" class="boton">Iniciar sesión</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

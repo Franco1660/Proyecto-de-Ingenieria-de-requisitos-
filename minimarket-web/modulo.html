@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MINIMARKET · Módulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="pagina-panel">
+  <header id="cabecera" class="cabecera"></header>
+
+  <main class="panel">
+    <a class="volver" href="panel.html">← Volver al panel</a>
+    <h1 class="panel__titulo" id="modulo-titulo"></h1>
+    <p class="panel__sub" id="modulo-desc"></p>
+    <div class="pendiente" id="modulo-aviso"></div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="paneles.js"></script>
+  <script src="cabecera.js"></script>
+  <script>
+    // Cada módulo comprueba que el rol de la sesión tenga permiso de verlo.
+    const sesion = Auth.requerirSesion();
+    if (sesion) {
+      montarCabecera(sesion);
+      const id = new URLSearchParams(location.search).get("m");
+      const t = buscarTarjeta(sesion.rol, id);
+      if (t) {
+        document.title = `MINIMARKET · ${t.titulo}`;
+        document.getElementById("modulo-titulo").textContent = t.titulo;
+        document.getElementById("modulo-desc").textContent = t.desc;
+        document.getElementById("modulo-aviso").textContent = "Esta pantalla todavía no está programada. Aquí irá el contenido de este módulo.";
+      } else {
+        document.getElementById("modulo-titulo").textContent = "Sin acceso";
+        document.getElementById("modulo-desc").textContent = "Tu rol no tiene permiso para ver esta pantalla.";
+        document.getElementById("modulo-aviso").hidden = true;
+      }
+    }
+  </script>
+</body>
+</html>
